@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Nathaly 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+    }
+    .container {
+        background: rgba(255,255,255,0.9);
+        padding: 25px;
+        border-radius: 20px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeIn 1.5s ease;
+    }
+    h1 {
+        color: #d63384;
+        margin-bottom: 10px;
+        animation: pulse 2s infinite;
+    }
+    p {
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    button {
+        background: #ff69b4;
+        border: none;
+        color: white;
+        padding: 12px 18px;
+        margin: 10px 0;
+        border-radius: 25px;
+        font-size: 15px;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .hidden { display: none; }
+    .message {
+        font-size: 18px;
+        color: #ff1493;
+        animation: rainbow 3s infinite, fadeIn 1s ease;
+        margin: 15px 0;
+    }
+    .arrows {
+        font-size: 24px;
+        color: #ff1493;
+        animation: bounce 1s infinite;
+        margin-bottom: 10px;
+    }
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        color: #ff1493;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    @keyframes rainbow {
+        0% { color: #ff1493; }
+        25% { color: #ff69b4; }
+        50% { color: #db7093; }
+        75% { color: #ff85c1; }
+        100% { color: #ff1493; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Oie Nathaly Figueiredo 💕</h1>
+    <p>Aqui é o Dion que mexe com conteúdos da computaria 😅</p>
+    <div class="arrows">⬇️⬇️⬇️</div>
+    <button onclick="mostrar('msg1')">acho que você tem que clicar aqui</button>
+    <div id="msg1" class="hidden">
+        <div class="message">adoro seu sorriso, seu cabelo, seu rosto, adoro você 💖</div>
+        <button onclick="mostrar('msg2')">clica aqui também bb</button>
+    </div>
+    <div id="msg2" class="hidden">
+        <div class="message">já pensou nós no almoço na minha mãe? kkkk elite eu adoraria 😌</div>
+        <button onclick="mostrar('msg3')">não seria uma má ideia ser convidado pra almoçar na casa do sogrão não</button>
+    </div>
+    <div id="msg3" class="hidden">
+        <div class="message">gosto muito de ti Nathaly F. 💗</div>
+        <button onclick="mostrar('msg4')">clica dnovo</button>
+    </div>
+    <div id="msg4" class="hidden">
+        <button onclick="irZap()">clica aqui também uai 😅</button>
+    </div>
+</div>
+<script>
+function mostrar(id) {
+    document.getElementById(id).style.display = 'block';
+}
+function irZap() {
+    const mensagem = encodeURIComponent("eu sei que você ama sua lavadora de louça kkkkk");
+    window.location.href = "https://wa.me/5511937277505?text=" + mensagem;
+}
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+</body>
+</html>
